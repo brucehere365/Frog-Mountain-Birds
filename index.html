@@ -19,12 +19,13 @@
     <p class="offline-status" id="offline-status">&nbsp;</p>
   </header>
 
-  <nav class="bar" id="bar" aria-label="Sort the birds">
+  <nav class="bar" id="bar" aria-label="Sort the birds, or see the spotted ones">
     <div class="sorts">
       <button type="button" data-sort="small" aria-pressed="true">Small to big</button>
       <button type="button" data-sort="big" aria-pressed="false">Big to small</button>
       <button type="button" data-sort="colour" aria-pressed="false">Colour</button>
       <button type="button" data-sort="az" aria-pressed="false">A to Z</button>
+      <button type="button" data-sort="spotted" aria-pressed="false">Spotted</button>
     </div>
     <div class="dots" id="dots" hidden></div>
   </nav>
@@ -41,6 +42,7 @@
   <dialog id="big-plate" aria-labelledby="big-name">
     <div class="big-top">
       <p class="plate-no" id="big-plate-no"></p>
+      <label class="big-tick"><input type="checkbox" id="big-tick"> Spotted</label>
       <button type="button" class="close" id="close">Close <span aria-hidden="true">✕</span></button>
     </div>
     <div class="big-page">

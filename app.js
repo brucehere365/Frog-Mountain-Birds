@@ -21,6 +21,7 @@ const SORTS = {
   big: byBig,
   colour: (a, b) => groupIndex(a) - groupIndex(b) || bySmall(a, b),
   az: byName,
+  spotted: bySmall,
 };
 
 const $ = (id) => document.getElementById(id);
@@ -36,6 +37,29 @@ function make(tag, className, text) {
   if (text) element.textContent = text;
   return element;
 }
+
+/* ---------- Spotted birds ----------
+   The list numbers of ticked birds, remembered on this phone. */
+
+const SPOTTED_KEY = "frog-birds-spotted";
+let spotted = new Set();
+try {
+  spotted = new Set(JSON.parse(localStorage.getItem(SPOTTED_KEY)) || []);
+} catch { /* nothing saved yet */ }
+
+function setSpotted(no, isSpotted) {
+  if (isSpotted) spotted.add(no);
+  else spotted.delete(no);
+  try {
+    localStorage.setItem(SPOTTED_KEY, JSON.stringify([...spotted]));
+  } catch { /* the phone will not let us save */ }
+  plates.get(no).querySelector("input").checked = isSpotted;
+  if (no === currentNo) $("big-tick").checked = isSpotted;
+  const count = $("spotted-count");
+  if (count) count.textContent = spottedText();
+}
+
+const spottedText = () => `Spotted: ${spotted.size} of ${BIRDS.length}`;
 
 /* ---------- The page of plates ---------- */
 
@@ -58,7 +82,15 @@ const plates = new Map(BIRDS.map((bird) => {
     make("span", "weight", weightText(bird.grams)),
   );
   button.addEventListener("click", () => openBird(bird.no));
-  item.append(button);
+
+  const label = make("label", "tick");
+  const box = make("input");
+  box.type = "checkbox";
+  box.checked = spotted.has(bird.no);
+  box.setAttribute("aria-label", `Spotted ${bird.name}`);
+  box.addEventListener("change", () => setSpotted(bird.no, box.checked));
+  label.append(box);
+  item.append(button, label);
   return [bird.no, item];
 }));
 
@@ -70,6 +102,7 @@ function makeGrid(birds) {
 
 function showSort(name) {
   order = [...BIRDS].sort(SORTS[name]);
+  if (name === "spotted") order = order.filter((bird) => spotted.has(bird.no));
   if (name === "colour") {
     $("plates").replaceChildren(...GROUPS.map(([key, label]) => {
       const section = make("section");
@@ -79,6 +112,13 @@ function showSort(name) {
       section.append(title, makeGrid(order.filter((bird) => bird.colour === key)));
       return section;
     }));
+  } else if (name === "spotted") {
+    // An unticked bird stays until the list is opened again, so a slip is easy to fix.
+    const title = make("h2", "group-title", spottedText());
+    title.id = "spotted-count";
+    $("plates").replaceChildren(title, order.length
+      ? makeGrid(order)
+      : make("p", "empty", "No birds yet. Tick the box on a bird when you see one."));
   } else {
     $("plates").replaceChildren(makeGrid(order));
   }
@@ -140,6 +180,7 @@ function drawBird(no) {
   $("big-plate-no").textContent = `Plate No. ${bird.no}`;
   $("big-name").textContent = bird.name;
   $("big-latin").textContent = bird.id.replace("_", " ");
+  $("big-tick").checked = spotted.has(no);
   $("big-note").hidden = !bird.heardOnly;
   $("big-weight").textContent = weightText(bird.grams);
   $("big-colour").textContent = GROUPS[groupIndex(bird)][1];
@@ -167,6 +208,7 @@ function step(by) {
   drawBird(bird.no);
 }
 
+$("big-tick").addEventListener("change", () => setSpotted(currentNo, $("big-tick").checked));
 $("previous").addEventListener("click", () => step(-1));
 $("next").addEventListener("click", () => step(1));
 $("close").addEventListener("click", () => {
