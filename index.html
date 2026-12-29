@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Birds of Frog Mountain</title>
+  <meta name="theme-color" content="#f4ead3">
+  <meta name="apple-mobile-web-app-title" content="Frog Birds">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="title-page">
+    <h1>The Birds of Frog Mountain</h1>
+    <p class="subtitle">Swellendam · 89 species</p>
+    <p class="offline-status" id="offline-status">&nbsp;</p>
+  </header>
+
+  <nav class="bar" id="bar" aria-label="Sort the birds">
+    <div class="sorts">
+      <button type="button" data-sort="small" aria-pressed="true">Small to big</button>
+      <button type="button" data-sort="big" aria-pressed="false">Big to small</button>
+      <button type="button" data-sort="colour" aria-pressed="false">Colour</button>
+      <button type="button" data-sort="az" aria-pressed="false">A to Z</button>
+    </div>
+    <div class="dots" id="dots" hidden></div>
+  </nav>
+
+  <main id="plates">
+    <noscript>Please turn on JavaScript to see the birds.</noscript>
+  </main>
+
+  <footer>
+    <p>Bird stickers: <a href="https://github.com/alchaincyf/huashu-bird-sticker">huashu-bird-sticker by Huashu</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <p>Pictures are AI illustrations and may contain small errors.</p>
+  </footer>
+
+  <dialog id="big-plate" aria-labelledby="big-name">
+    <div class="big-top">
+      <p class="plate-no" id="big-plate-no"></p>
+      <button type="button" class="close" id="close">Close <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="big-page">
+      <div class="big-picture" id="big-picture"></div>
+      <div class="big-words">
+        <h2 id="big-name"></h2>
+        <p class="latin" id="big-latin" lang="la"></p>
+        <p class="note" id="big-note">Heard, not seen, at Frog Mountain</p>
+        <dl>
+          <div><dt>Weight</dt><dd id="big-weight"></dd></div>
+          <div><dt>Colour</dt><dd id="big-colour"></dd></div>
+          <div><dt>Lodge list</dt><dd id="big-number"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="big-buttons">
+      <button type="button" id="previous"><span aria-hidden="true">←</span> Previous</button>
+      <button type="button" id="next">Next <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+
+  <script src="birds.js"></script>
+  <script src="offline-files.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
