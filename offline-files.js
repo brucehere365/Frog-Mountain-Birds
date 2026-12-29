@@ -2,7 +2,7 @@
 //
 // CHANGED THE WEBSITE? Add 1 to PAGE_VERSION, or phones will keep the old page.
 // CHANGED A PICTURE?   Add 1 to IMAGE_VERSION too (phones then download all pictures again).
-const PAGE_VERSION = 1;
+const PAGE_VERSION = 2;
 const IMAGE_VERSION = 1;
 
 const PAGE_CACHE = `frog-birds-page-v${PAGE_VERSION}`;

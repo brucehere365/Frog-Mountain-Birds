@@ -50,8 +50,8 @@ h1 { font-weight: 400; font-size: clamp(26px, 7.9vw, 54px); line-height: 1.1; le
 .bar { display: flow-root; }
 .sorts, .dots { display: grid; }
 .sorts { max-width: 640px; margin: 0 auto; }
-.sorts { grid-template-columns: 1.35fr 1.35fr 1fr .8fr; }
-.sorts button { min-height: 50px; font-size: 17px; line-height: 1.1; white-space: nowrap; }
+.sorts { grid-template-columns: repeat(5, auto); }
+.sorts button { min-height: 50px; font-size: 17px; line-height: 1.1; padding: 0 4px; }
 .sorts button + button { border-left: 1px solid var(--line); }
 .sorts button[aria-pressed="true"] { background: var(--ink); color: var(--plate); }
 
@@ -71,6 +71,21 @@ h1 { font-weight: 400; font-size: clamp(26px, 7.9vw, 54px); line-height: 1.1; le
 .dot.black-white { background: linear-gradient(135deg, #17130f 50%, #fff 50%); }
 
 @media (min-width: 700px) { .dots { max-width: 640px; margin-inline: auto; } }
+
+/* ---------- Spotted tick boxes ---------- */
+input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; flex: none; width: 26px; height: 26px; margin: 0;
+  border: 1px solid var(--ink); border-radius: 0; background: var(--plate) center / 20px no-repeat; cursor: pointer;
+}
+input[type="checkbox"]:checked {
+  background-color: #4d6b45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 11l5 5L17 4' fill='none' stroke='%23fbf5e6' stroke-width='3'/%3E%3C/svg%3E");
+}
+label { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.grid li { position: relative; }
+.tick { position: absolute; top: 0; right: 0; width: 48px; height: 48px; padding: 9px 9px 0 0; display: flex; justify-content: flex-end; }
+.big-tick { display: flex; align-items: center; gap: 8px; min-height: 48px; font-size: 20px; }
+.empty { text-align: center; font-size: 20px; padding: 8px 12px 40px; }
 
 /* ---------- The plates ---------- */
 main { max-width: 1240px; margin: 0 auto; padding: 12px var(--side) 28px; }
@@ -94,6 +109,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 12px var(--side) 28px; }
 }
 .plate:active { background: #fffdf6; }
 .plate-no { font-size: 15px; font-style: italic; color: var(--soft-ink); }
+.plate .plate-no { text-align: left; padding-left: 2px; }
 .plate img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; object-position: center bottom; padding: 2px 0 6px; }
 .plate .name { display: block; font-size: 19px; line-height: 1.12; text-wrap: balance; }
 .plate .weight { display: block; font-size: 16px; color: var(--soft-ink); padding-top: 3px; }
@@ -113,9 +129,10 @@ dialog {
 }
 dialog[open] { display: flex; flex-direction: column; gap: 10px; }
 .big-top, .big-buttons { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.big-top .plate-no { font-size: 20px; }
+.big-top .plate-no { font-size: 20px; white-space: nowrap; }
+@media (max-width: 359px) { .big-top { gap: 6px; } .big-top .plate-no { font-size: 17px; } .big-top .close { padding: 0 10px; } }
 .close, .big-buttons button { border: 1px solid var(--ink); font-size: 20px; }
-.close { min-height: 48px; padding: 0 18px; background: var(--ink); color: var(--plate); }
+.close { min-height: 48px; padding: 0 16px; white-space: nowrap; background: var(--ink); color: var(--plate); }
 .big-buttons button { flex: 1; min-height: 58px; background: var(--plate); }
 .big-buttons button:disabled { opacity: .35; cursor: default; }
 
